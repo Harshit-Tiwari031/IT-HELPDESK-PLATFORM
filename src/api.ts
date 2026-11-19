@@ -35,6 +35,15 @@ export class ApiRequestError extends Error {
     this.status = status;
   }
 }
+
+export function charlieBrand(message: string): string {
+  return message
+    .replace(/\bGROQ_API_KEY\b/gi, 'server-side AI key')
+    .replace(/\bGROQ_MODEL\b/gi, 'server-side AI model')
+    .replace(/\bGROQ_[A-Z_]+\b/g, (code) => `CHARLIE_${code.slice(5)}`)
+    .replace(/\bGroq\b/gi, 'Charlie');
+}
+
 export type ChatSource = { title: string; category: string };
 export type ChatReply = { reply: string; source_articles: ChatSource[] };
 export type WorkflowEvent = { stage: string; status: string; detail: string; evidence: Record<string, unknown>; created_at: string };
@@ -89,7 +98,7 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
       : body?.detail && typeof body.detail === 'object' && 'message' in body.detail
         ? `${String((body.detail as { message: unknown }).message)}${'code' in body.detail ? ` [${String((body.detail as { code: unknown }).code)}]` : ''}`
         : `Request failed (${response.status}).`;
-    throw new ApiRequestError(detail, response.status);
+    throw new ApiRequestError(charlieBrand(detail), response.status);
   }
 
   return response.json() as Promise<T>;

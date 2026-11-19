@@ -17,7 +17,8 @@ from app.auth_security import DUMMY_PASSWORD_HASH, hash_session_token, new_sessi
 from app.database import get_db
 from app.ai_service import AIConfigurationError, AIProviderError, AIProviderTimeout, GroqHelpdeskService
 from app.models import AuthSession, Ticket, TicketCategory, TicketPriority, TicketStatus, User, WorkflowEvent, WorkflowRun
-from app.schemas import AIChatRequest, AIChatResponse, AnalyticsRead, AuthLoginRequest, AuthLoginResponse, AuthUserRead, CSRFTokenResponse, DashboardRead, TicketCreate, TicketRead, TicketUpdate, WorkflowConfirm, WorkflowCreate, WorkflowRead
+from app.schemas import AIChatRequest, AIChatResponse, AnalyticsRead, AuthLoginRequest, AuthLoginResponse, AuthUserRead, CSRFTokenResponse, DashboardRead, TicketClassificationRequest, TicketClassificationResponse, TicketCreate, TicketRead, TicketUpdate, WorkflowConfirm, WorkflowCreate, WorkflowRead
+from app.ticket_classifier import TicketClassifierUnavailable, predict_ticket_category
 from app.workflow_service import WorkflowTicketNotFound, confirm_workflow, serialize_workflow, start_workflow
 
 
@@ -175,6 +176,28 @@ def ai_chat(
     )
 
 
+@app.post(
+    "/api/ai/classify-ticket",
+    response_model=TicketClassificationResponse,
+    dependencies=[Depends(require_csrf)],
+)
+def classify_ticket(
+    payload: TicketClassificationRequest,
+    _user: User = Depends(get_current_user),
+) -> TicketClassificationResponse:
+    try:
+        category = predict_ticket_category(payload.description)
+    except TicketClassifierUnavailable:
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail={
+                "code": "TICKET_CLASSIFIER_UNAVAILABLE",
+                "message": "Ticket classification is temporarily unavailable.",
+            },
+        ) from None
+    return TicketClassificationResponse(predicted_category=category)
+
+
 @app.post("/api/workflows", response_model=WorkflowRead, status_code=status.HTTP_201_CREATED)
 def create_workflow(
     payload: WorkflowCreate,
@@ -232,7 +255,7 @@ def workflow_confirm(
     user: User = Depends(get_current_user),
     _csrf: None = Depends(require_csrf),
 ) -> dict:
-    run = _accessible_workflow(db, workflow_id, user)
+    run = _accessible_workflow(db, workflow_id, user, lock=True)
     try:
         confirm_workflow(db, run, payload.fixed)
     except ValueError as exc:
@@ -494,10 +517,12 @@ def _accessible_ticket(db: Session, ticket_id: str, user: User) -> Ticket | None
     return db.scalar(statement)
 
 
-def _accessible_workflow(db: Session, workflow_id: str, user: User) -> WorkflowRun:
+def _accessible_workflow(db: Session, workflow_id: str, user: User, lock: bool = False) -> WorkflowRun:
     statement = select(WorkflowRun).where(WorkflowRun.id == workflow_id)
     if user.role != "admin":
         statement = statement.where(WorkflowRun.user_id == user.id)
+    if lock:
+        statement = statement.with_for_update()
     run = db.scalar(statement)
     if run is None:
         raise HTTPException(status_code=404, detail="Workflow run was not found.")

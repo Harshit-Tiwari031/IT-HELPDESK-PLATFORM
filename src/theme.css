@@ -85,6 +85,8 @@ body,
 .breadcrumbs strong,
 .top-profile { color: #d7e1ef !important; }
 .content-area { color: var(--text) !important; }
+.welcome-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.welcome-actions { display: flex; align-items: center; gap: 10px; flex: none; }
 .welcome-row h1,
 .page-intro h1 { color: #f0f4fb !important; }
 .subheading,
@@ -137,7 +139,7 @@ body,
 .workflow-empty p { color: #9aa9bd !important; }
 
 .kpi-card { background: linear-gradient(145deg, #152238, #111b2b) !important; }
-.user-kpi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.user-kpi-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .user-dashboard-recent { grid-template-columns: minmax(0, 1fr) !important; }
 .kpi-top,
 .priority-total span,
@@ -323,7 +325,7 @@ body,
 /* Keep workflow details calm, readable, and focused on the user's next step. */
 .workflow-card { display: grid; gap: 14px; }
 .lower-grid.admin-dashboard-recent { grid-template-columns: minmax(0, 1fr); }
-.admin-ticket-kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.admin-ticket-kpis { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .kpi-card-action { width: 100%; text-align: left; cursor: pointer; transition: border-color .15s ease, transform .15s ease, box-shadow .15s ease; }
 .kpi-card-action:hover { border-color: #5a7fc3; transform: translateY(-1px); box-shadow: 0 5px 16px #03091635; }
 .kpi-card-action:focus-visible { outline: 2px solid #82a8ff; outline-offset: 2px; }
@@ -375,6 +377,10 @@ body,
 .workflow-linked-ticket { margin: 10px 0 0; font-size: 12px; font-weight: 700; }
 .workflow-confirm-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; margin-top: 16px; padding-top: 14px; border-top: 1px solid #2b3b53; }
 .workflow-confirm-actions > strong { flex-basis: 100%; color: #edf3fc; font-size: 14px; }
+.workflow-user-layout { grid-template-columns: minmax(0, 1fr); }
+.workflow-ticket-created { display: grid; gap: 5px; margin-top: 14px; padding: 13px 15px; border: 1px solid #2d6550; border-radius: 8px; background: #19382f; color: #8be0ba; }
+.workflow-ticket-created strong { font-size: 14px; }
+.workflow-ticket-created span { color: #c2d7cf; font-size: 13px; line-height: 1.5; }
 .workflow-summary { padding: 17px; }
 .workflow-summary .summary-stat { align-items: flex-start; font-size: 13px; }
 .workflow-summary .summary-stat strong { max-width: 65%; color: #edf3fc; font-size: 13px; text-align: right; }
@@ -394,6 +400,11 @@ body,
   .workflow-summary > p { display: block; }
   .workflow-ticket strong { font-size: 13px !important; }
   .workflow-state { white-space: normal; text-align: center; }
+}
+
+@media(max-width:540px) {
+  .welcome-row { align-items: flex-start; flex-direction: column; }
+  .welcome-actions { flex-wrap: wrap; }
 }
 
 .article-card:hover { background: #18263c !important; border-color: #49638a !important; transform: translateY(-2px); }

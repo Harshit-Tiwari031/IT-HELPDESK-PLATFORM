@@ -62,6 +62,32 @@ class AIChatResponse(BaseModel):
     source_articles: list[KnowledgeSourceRead]
 
 
+class TicketClassificationRequest(BaseModel):
+    description: str = Field(min_length=10, max_length=5000)
+
+    model_config = ConfigDict(extra="forbid")
+
+    @field_validator("description")
+    @classmethod
+    def strip_description(cls, value: str) -> str:
+        cleaned = value.strip()
+        if len(cleaned) < 10:
+            raise ValueError("Describe the ticket in at least 10 characters.")
+        return cleaned
+
+
+class TicketClassificationResponse(BaseModel):
+    predicted_category: Literal[
+        "Active Directory",
+        "Computer-Services",
+        "EOL",
+        "Fileservice",
+        "O365",
+        "Software",
+        "Support general",
+    ]
+
+
 class WorkflowCreate(BaseModel):
     issue: str = Field(min_length=5, max_length=2000)
     ticket_id: str | None = Field(default=None, pattern=r"^HD-[A-F0-9]{8}$")

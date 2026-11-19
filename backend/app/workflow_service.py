@@ -5,7 +5,7 @@ from sqlalchemy.orm import Session
 
 from app.ai_service import GroqHelpdeskService
 from app.knowledge_base import retrieve_articles
-from app.models import Ticket, WorkflowEvent, WorkflowRun
+from app.models import Ticket, TicketCategory, TicketPriority, TicketStatus, User, WorkflowEvent, WorkflowRun
 from app.schemas import WorkflowDiagnosis
 from app.workflow_tools import ALLOWED_TOOLS, execute_simulated_tool, select_tool
 
@@ -107,6 +107,10 @@ def serialize_workflow(db: Session, run: WorkflowRun) -> dict:
 
 
 def confirm_workflow(db: Session, run: WorkflowRun, fixed: bool) -> WorkflowRun:
+    # A retry after escalation should return the same linked ticket, never create
+    # another ticket from the same workflow.
+    if run.status == "needs_escalation" and not fixed:
+        return run
     if run.status != "awaiting_user":
         raise ValueError("This workflow is not awaiting user confirmation.")
     if fixed:
@@ -117,8 +121,49 @@ def confirm_workflow(db: Session, run: WorkflowRun, fixed: bool) -> WorkflowRun:
     else:
         run.status = "needs_escalation"
         run.current_stage = "escalation_recommended"
-        run.next_action = "Contact campus IT and include the workflow evidence. Create or link a ticket only if needed; no ticket was created automatically."
         add_event(db, run, "user_confirmation", "not_fixed", "User reported that the issue is not fixed.", {"ticket_id": run.ticket_id})
+        if run.ticket_id is None:
+            owner = db.get(User, run.user_id) if run.user_id else None
+            if owner is None or not owner.is_active:
+                raise ValueError("A support ticket could not be created for this workflow owner.")
+            diagnosis = run.diagnosis
+            summary = str(diagnosis.get("summary") or run.issue).strip()
+            likely_causes = diagnosis.get("likely_causes") or []
+            steps = diagnosis.get("troubleshooting_steps") or []
+            description = "\n".join(
+                [
+                    "Created automatically after you reported that the suggested steps did not fix the issue.",
+                    f"Reported issue: {run.issue}",
+                    f"AI summary (suggestion): {summary}",
+                    "The workflow's diagnostic check was simulated and did not inspect your real device.",
+                    "Likely causes (AI suggestions):",
+                    *[f"- {cause}" for cause in likely_causes],
+                    "Suggested steps already tried:",
+                    *[f"- {step}" for step in steps],
+                    f"Workflow reference: {run.id}",
+                ]
+            )[:5000]
+            ticket = Ticket(
+                title=f"Help needed: {summary}"[:90],
+                description=description,
+                category=TicketCategory(diagnosis["category"]),
+                priority=TicketPriority(diagnosis["suggested_priority"]),
+                status=TicketStatus.open,
+                owner=owner.login_identity[:100],
+                user_id=owner.id,
+            )
+            db.add(ticket)
+            db.flush()
+            run.ticket_id = ticket.id
+            add_event(db, run, "ticket_created", "created", "An open support ticket was created for admin review.", {"ticket_id": ticket.id})
+            run.next_action = f"Ticket {ticket.id} was created and sent for admin review. You can follow its status in Tickets."
+        else:
+            linked_ticket = db.get(Ticket, run.ticket_id)
+            if linked_ticket is None:
+                raise ValueError("The workflow's linked support ticket could not be found.")
+            add_event(db, run, "ticket_linked", "reused", "The existing linked support ticket will be used for admin review.", {"ticket_id": run.ticket_id})
+            run.next_action = f"Your existing ticket {run.ticket_id} is linked for admin review. You can follow its status in Tickets."
+        run.verification = {**run.verification, "outcome": "user_reported_not_fixed_escalated"}
         add_event(db, run, "escalation", "recommended", "Human support is recommended based on the user's confirmation.", {"ticket_id": run.ticket_id})
     db.commit()
     db.refresh(run)
