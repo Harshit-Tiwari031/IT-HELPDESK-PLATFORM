@@ -457,3 +457,340 @@ body,
 @media (max-width: 540px) {
   .user-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+/* Visual polish: clearer hierarchy, calmer surfaces, and more readable data. */
+body,
+.app-shell {
+  font-family: 'DM Sans', Inter, system-ui, sans-serif;
+  text-rendering: optimizeLegibility;
+}
+
+.app-shell {
+  background-image:
+    radial-gradient(ellipse at 78% -18%, #26416b44, transparent 46%),
+    radial-gradient(ellipse at 8% 42%, #14223b22, transparent 44%) !important;
+}
+
+.topbar {
+  min-height: 68px;
+  border-bottom-color: #26364d !important;
+  background: #0b1422eF !important;
+}
+
+.content-area {
+  max-width: 1600px;
+  padding-top: 34px;
+  padding-left: clamp(20px, 3vw, 42px);
+  padding-right: clamp(20px, 3vw, 42px);
+}
+
+.welcome-row,
+.page-intro {
+  margin-bottom: 26px;
+}
+
+.welcome-row h1,
+.page-intro h1 {
+  font-size: clamp(27px, 2.2vw, 34px) !important;
+  letter-spacing: -1px !important;
+}
+
+.eyebrow {
+  color: #8da5ca !important;
+  font-size: 10px !important;
+  letter-spacing: 1.45px !important;
+}
+
+.subheading,
+.page-intro p {
+  margin-top: 8px !important;
+  color: #aab9ce !important;
+  font-size: 14px !important;
+  line-height: 1.55;
+}
+
+.button {
+  min-height: 40px;
+  border-radius: 9px !important;
+  font-size: 12px !important;
+  transition: transform .16s ease, box-shadow .16s ease, background .16s ease !important;
+}
+
+.button-primary {
+  background: linear-gradient(135deg, #4c82f5, #386be0) !important;
+  box-shadow: 0 7px 18px #285dcc38 !important;
+}
+
+.button-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 22px #285dcc4a !important;
+}
+
+.button-outline:hover {
+  transform: translateY(-1px);
+}
+
+.card,
+.modal-card,
+.article-card {
+  border-radius: 15px !important;
+  box-shadow: 0 14px 34px #03081124, inset 0 1px #ffffff08 !important;
+}
+
+.kpi-grid {
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.kpi-card {
+  min-height: 126px !important;
+  padding: 19px 20px 16px !important;
+  background: linear-gradient(145deg, #17253b, #111b2b 76%) !important;
+}
+
+.kpi-card-action:hover {
+  transform: translateY(-3px) !important;
+  border-color: #5479ba !important;
+  box-shadow: 0 16px 30px #03091655, inset 0 1px #ffffff0b !important;
+}
+
+.kpi-top {
+  font-size: 13px !important;
+  color: #b7c5d9 !important;
+}
+
+.kpi-icon {
+  width: 34px !important;
+  height: 34px !important;
+  border-radius: 10px !important;
+}
+
+.kpi-bottom {
+  margin-top: 8px !important;
+}
+
+.kpi-bottom > strong {
+  font-size: 28px !important;
+}
+
+.kpi-value-long {
+  font-size: 18px !important;
+}
+
+.kpi-detail {
+  margin-top: 1px !important;
+  color: #93a5be !important;
+  font-size: 11px !important;
+}
+
+.dashboard-grid,
+.lower-grid {
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.trend-card,
+.priority-card,
+.table-card,
+.activity-card {
+  padding: 20px 21px !important;
+}
+
+.card-head h2,
+.card h2 {
+  font-size: 15px !important;
+}
+
+.card-head p {
+  margin-top: 5px !important;
+  color: #9eafc7 !important;
+  font-size: 12px !important;
+}
+
+.chart-legend {
+  margin-top: 20px !important;
+}
+
+.chart-legend > span,
+.chart-legend b {
+  font-size: 11px !important;
+}
+
+.chart {
+  height: 190px !important;
+}
+
+.chart-y,
+.chart-x span {
+  color: #9eafc7 !important;
+  font-size: 10px !important;
+}
+
+.grid-lines i {
+  border-color: #33435a !important;
+}
+
+.priority-total {
+  margin-top: 24px !important;
+}
+
+.priority-total strong {
+  font-size: 31px !important;
+}
+
+.priority-rows > div,
+.priority-rows b {
+  font-size: 12px !important;
+}
+
+.priority-rows small {
+  color: #9eafc7 !important;
+  font-size: 10px !important;
+}
+
+.ticket-table th {
+  height: 39px !important;
+  color: #aab9ce !important;
+  font-size: 11px !important;
+  letter-spacing: .15px;
+}
+
+.ticket-table td {
+  height: 58px !important;
+  color: #d9e3f1 !important;
+  font-size: 12px !important;
+}
+
+.ticket-main {
+  gap: 10px !important;
+}
+
+.ticket-main strong {
+  font-size: 12px !important;
+}
+
+.ticket-id,
+.updated-cell {
+  font-size: 11px !important;
+}
+
+.badge,
+.priority,
+.category-chip {
+  border-radius: 7px !important;
+  font-size: 10px !important;
+}
+
+.text-link {
+  font-size: 11px !important;
+}
+
+.global-search {
+  height: 40px !important;
+  border-radius: 10px !important;
+}
+
+.search-box input {
+  font-size: 12px !important;
+}
+
+.search-box kbd {
+  font-size: 9px !important;
+}
+
+.top-icon,
+.top-profile {
+  min-height: 40px;
+  border-radius: 9px !important;
+}
+
+.chat-card,
+.assist-card,
+.workflow-live-card,
+.tickets-card,
+.knowledge-card,
+.settings-card {
+  border-radius: 16px !important;
+}
+
+.chat-head {
+  min-height: 68px;
+}
+
+.chat-head strong {
+  font-size: 14px !important;
+}
+
+.chat-head small {
+  font-size: 11px !important;
+}
+
+.message-bubble {
+  border-radius: 13px !important;
+  font-size: 13px !important;
+  line-height: 1.65 !important;
+}
+
+.chat-markdown p,
+.chat-markdown li {
+  font-size: 13px !important;
+  line-height: 1.7 !important;
+}
+
+.suggestions button {
+  min-height: 34px;
+  border-radius: 999px !important;
+  font-size: 11px !important;
+}
+
+.page-intro {
+  align-items: center;
+}
+
+:where(button, a, input, select, textarea, summary):focus-visible {
+  outline: 2px solid #8cb0ff !important;
+  outline-offset: 3px !important;
+}
+
+@media (max-width: 950px) {
+  .kpi-grid { gap: 12px; }
+  .kpi-card { min-height: 116px !important; }
+  .content-area { padding-top: 28px; }
+}
+
+@media (max-width: 760px) {
+  .content-area { padding: 25px 20px 12px; }
+  .welcome-row,
+  .page-intro { margin-bottom: 20px; }
+  .trend-card,
+  .priority-card,
+  .table-card,
+  .activity-card { padding: 17px !important; }
+  .chart { height: 170px !important; }
+}
+
+@media (max-width: 540px) {
+  .content-area { padding: 20px 14px 10px; }
+  .welcome-row h1,
+  .page-intro h1 { font-size: 25px !important; }
+  .subheading,
+  .page-intro p { font-size: 13px !important; }
+  .welcome-actions { width: 100%; }
+  .welcome-actions .button { flex: 1; }
+  .kpi-grid { gap: 10px; }
+  .kpi-card { min-height: 112px !important; padding: 13px !important; }
+  .kpi-top { font-size: 11px !important; }
+  .kpi-bottom > strong { font-size: 24px !important; }
+  .kpi-value-long { font-size: 16px !important; }
+  .kpi-detail { font-size: 10px !important; }
+  .trend-card,
+  .priority-card,
+  .table-card,
+  .activity-card { padding: 14px !important; }
+  .page-intro { align-items: flex-start; }
+  .page-intro .button { min-height: 36px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+}
