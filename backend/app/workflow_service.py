@@ -106,6 +106,35 @@ def serialize_workflow(db: Session, run: WorkflowRun) -> dict:
     }
 
 
+def _short_description_text(value: object, limit: int) -> str:
+    text = str(value or "").strip()
+    if len(text) <= limit:
+        return text
+    return text[: limit - 1].rstrip() + "…"
+
+
+def _top_suggestions(value: object, count: int, item_limit: int) -> str:
+    if not isinstance(value, list):
+        return "Not provided"
+    items = [_short_description_text(item, item_limit) for item in value[:count] if isinstance(item, str) and item.strip()]
+    return "; ".join(items) if items else "Not provided"
+
+
+def _build_escalation_ticket_description(run: WorkflowRun, diagnosis: dict) -> str:
+    summary = _short_description_text(diagnosis.get("summary") or run.issue, 220)
+    return "\n".join(
+        [
+            "Auto-created because the requester reported the issue is not fixed.",
+            f"Reported issue: {_short_description_text(run.issue, 360)}",
+            f"AI summary: {summary}",
+            f"Likely causes (AI suggestions): {_top_suggestions(diagnosis.get('likely_causes'), 3, 110)}",
+            f"Suggested steps: {_top_suggestions(diagnosis.get('troubleshooting_steps'), 3, 120)}",
+            "Workflow check was simulated; no device was inspected or changed.",
+            f"Workflow reference: {run.id}",
+        ]
+    )
+
+
 def confirm_workflow(db: Session, run: WorkflowRun, fixed: bool) -> WorkflowRun:
     # A retry after escalation should return the same linked ticket, never create
     # another ticket from the same workflow.
@@ -128,21 +157,7 @@ def confirm_workflow(db: Session, run: WorkflowRun, fixed: bool) -> WorkflowRun:
                 raise ValueError("A support ticket could not be created for this workflow owner.")
             diagnosis = run.diagnosis
             summary = str(diagnosis.get("summary") or run.issue).strip()
-            likely_causes = diagnosis.get("likely_causes") or []
-            steps = diagnosis.get("troubleshooting_steps") or []
-            description = "\n".join(
-                [
-                    "Created automatically after you reported that the suggested steps did not fix the issue.",
-                    f"Reported issue: {run.issue}",
-                    f"AI summary (suggestion): {summary}",
-                    "The workflow's diagnostic check was simulated and did not inspect your real device.",
-                    "Likely causes (AI suggestions):",
-                    *[f"- {cause}" for cause in likely_causes],
-                    "Suggested steps already tried:",
-                    *[f"- {step}" for step in steps],
-                    f"Workflow reference: {run.id}",
-                ]
-            )[:5000]
+            description = _build_escalation_ticket_description(run, diagnosis)
             ticket = Ticket(
                 title=f"Help needed: {summary}"[:90],
                 description=description,
