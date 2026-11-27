@@ -17,7 +17,7 @@ from app.auth_security import DUMMY_PASSWORD_HASH, hash_session_token, new_sessi
 from app.database import get_db
 from app.ai_service import AIConfigurationError, AIProviderError, AIProviderTimeout, GroqHelpdeskService
 from app.models import AuthSession, Ticket, TicketCategory, TicketPriority, TicketStatus, User, WorkflowEvent, WorkflowRun
-from app.schemas import AIChatRequest, AIChatResponse, AnalyticsRead, AuthLoginRequest, AuthLoginResponse, AuthUserRead, CSRFTokenResponse, DashboardRead, TicketClassificationRequest, TicketClassificationResponse, TicketCreate, TicketRead, TicketUpdate, WorkflowConfirm, WorkflowCreate, WorkflowRead
+from app.schemas import AIChatRequest, AIChatResponse, AnalyticsRead, AuthLoginRequest, AuthLoginResponse, AuthUserRead, CSRFTokenResponse, DashboardRead, TicketClassificationRequest, TicketClassificationResponse, TicketCreate, TicketFeedbackCreate, TicketRead, TicketUpdate, WorkflowConfirm, WorkflowCreate, WorkflowRead
 from app.ticket_classifier import TicketClassifierUnavailable, predict_ticket_category
 from app.workflow_service import WorkflowTicketNotFound, confirm_workflow, serialize_workflow, start_workflow
 
@@ -472,6 +472,31 @@ def create_ticket(payload: TicketCreate, db: Session = Depends(get_db), user: Us
     ticket_values = payload.model_dump(exclude={"owner"})
     ticket = Ticket(**ticket_values, owner=user.login_identity, user_id=user.id)
     db.add(ticket)
+    db.commit()
+    db.refresh(ticket)
+    return ticket
+
+
+@app.post("/api/tickets/{ticket_id}/feedback", response_model=TicketRead, dependencies=[Depends(require_csrf)])
+def submit_ticket_feedback(
+    ticket_id: str,
+    payload: TicketFeedbackCreate,
+    db: Session = Depends(get_db),
+    user: User = Depends(get_current_user),
+) -> Ticket:
+    if user.role != "user":
+        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Only ticket requesters can submit resolution feedback.")
+    ticket = _accessible_ticket(db, ticket_id, user)
+    if ticket is None:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Ticket was not found.")
+    if ticket.status != TicketStatus.resolved or not ticket.resolution:
+        raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="Feedback is available after an admin resolves the ticket.")
+    if ticket.feedback_submitted_at is not None:
+        raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="Feedback has already been submitted for this resolution.")
+
+    ticket.feedback_rating = payload.rating
+    ticket.feedback_comment = payload.comment
+    ticket.feedback_submitted_at = datetime.now(timezone.utc)
     db.commit()
     db.refresh(ticket)
     return ticket

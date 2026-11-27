@@ -186,6 +186,21 @@ class TicketUpdate(BaseModel):
         return cleaned
 
 
+class TicketFeedbackCreate(BaseModel):
+    rating: int = Field(ge=1, le=5)
+    comment: str | None = Field(default=None, max_length=1000)
+
+    model_config = ConfigDict(extra="forbid")
+
+    @field_validator("comment")
+    @classmethod
+    def clean_comment(cls, value: str | None) -> str | None:
+        if value is None:
+            return None
+        cleaned = value.strip()
+        return cleaned or None
+
+
 class TicketRead(BaseModel):
     id: str
     title: str
@@ -195,6 +210,9 @@ class TicketRead(BaseModel):
     status: TicketStatus
     owner: str
     resolution: str | None = None
+    feedback_rating: int | None = None
+    feedback_comment: str | None = None
+    feedback_submitted_at: datetime | None = None
     created_at: datetime
     updated_at: datetime
     resolved_at: datetime | None = None

@@ -8,6 +8,9 @@ export type Ticket = {
   updated_at?: string;
   created_at?: string;
   resolution?: string | null;
+  feedback_rating?: number | null;
+  feedback_comment?: string | null;
+  feedback_submitted_at?: string | null;
   description: string;
   owner: string;
 };

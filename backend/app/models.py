@@ -2,7 +2,7 @@ import enum
 import uuid
 from datetime import datetime
 
-from sqlalchemy import Boolean, CheckConstraint, DateTime, Enum, ForeignKey, JSON, String, Text, UniqueConstraint, func, text
+from sqlalchemy import Boolean, CheckConstraint, DateTime, Enum, ForeignKey, Integer, JSON, String, Text, UniqueConstraint, func, text
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.database import Base
@@ -66,6 +66,12 @@ class AuthSession(Base):
 
 class Ticket(Base):
     __tablename__ = "tickets"
+    __table_args__ = (
+        CheckConstraint(
+            "feedback_rating IS NULL OR (feedback_rating >= 1 AND feedback_rating <= 5)",
+            name="ck_tickets_feedback_rating_range",
+        ),
+    )
 
     id: Mapped[str] = mapped_column(String(15), primary_key=True, default=lambda: f"HD-{uuid.uuid4().hex[:8].upper()}")
     title: Mapped[str] = mapped_column(String(90), nullable=False, index=True)
@@ -76,6 +82,9 @@ class Ticket(Base):
     owner: Mapped[str] = mapped_column(String(100), nullable=False, default="IT Support Requester")
     user_id: Mapped[str | None] = mapped_column(ForeignKey("users.id", ondelete="RESTRICT"), nullable=True, index=True)
     resolution: Mapped[str | None] = mapped_column(Text, nullable=True)
+    feedback_rating: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    feedback_comment: Mapped[str | None] = mapped_column(Text, nullable=True)
+    feedback_submitted_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now(), nullable=False)
     updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now(), onupdate=func.now(), nullable=False)
     resolved_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)

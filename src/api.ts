@@ -165,6 +165,13 @@ export async function updateTicketStatus(ticketId: string, status: Ticket['statu
   }));
 }
 
+export async function submitTicketFeedback(ticketId: string, input: { rating: number; comment?: string }): Promise<Ticket> {
+  return mapTicket(await request<ApiTicket>(`/api/tickets/${encodeURIComponent(ticketId)}/feedback`, {
+    method: 'POST',
+    body: JSON.stringify(input),
+  }));
+}
+
 export async function createTicket(input: CreateTicketInput): Promise<Ticket> {
   return mapTicket(await request<ApiTicket>('/api/tickets', { method: 'POST', body: JSON.stringify(input) }));
 }
