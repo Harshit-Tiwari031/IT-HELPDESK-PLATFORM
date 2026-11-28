@@ -1474,3 +1474,54 @@ body,
 @media (max-width: 760px) {
   .ticket-main strong { max-width: min(48vw, 390px); }
 }
+
+/* More color in the canvas and a distinct recent-tickets surface. */
+body,
+.app-shell,
+.main-shell { background-color: #e0e8f3 !important; }
+.app-shell {
+  background-image:
+    radial-gradient(ellipse at 12% 8%, #cbdcf4 0%, #cbdcf400 35%),
+    radial-gradient(ellipse at 88% 18%, #d6d4f0 0%, #d6d4f000 34%),
+    radial-gradient(ellipse at 70% 84%, #c9e4e2 0%, #c9e4e200 37%),
+    linear-gradient(135deg, #e4ebf5 0%, #dfe8f3 52%, #e7e7f3 100%) !important;
+  background-attachment: fixed;
+}
+
+.user-dashboard-recent .table-card,
+.admin-dashboard-recent .table-card {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid #c8d7e9 !important;
+  background: linear-gradient(135deg, #e8f0fc 0%, #edf2fb 52%, #e6f3f1 100%) !important;
+  box-shadow: 0 14px 32px #27456917, inset 0 1px #ffffffc9 !important;
+}
+
+.user-dashboard-recent .table-card::before,
+.admin-dashboard-recent .table-card::before {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 3px;
+  content: '';
+  background: linear-gradient(90deg, #538ce2 0%, #7b83d6 48%, #47a994 100%);
+}
+
+.user-dashboard-recent .table-card .card-head,
+.admin-dashboard-recent .table-card .card-head {
+  padding-bottom: 14px;
+  border-bottom: 1px solid #cddbeb;
+}
+
+.table-card .ticket-table th {
+  background: #dce7f4 !important;
+  border-color: #cfdaea !important;
+}
+
+.table-card .ticket-table td { border-color: #d6e0ec !important; }
+.table-card .ticket-table tbody tr:hover { background: #dfeafb !important; }
+
+@media (max-width: 760px) {
+  .app-shell { background-attachment: scroll; }
+  .user-dashboard-recent .table-card,
+  .admin-dashboard-recent .table-card { border-radius: 14px !important; }
+}
