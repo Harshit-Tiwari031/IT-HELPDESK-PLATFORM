@@ -1424,3 +1424,53 @@ body,
 @media (max-width: 540px) {
   .welcome-row { background: linear-gradient(130deg, #203b5e, #285c6c) !important; }
 }
+
+/* Final dashboard color tuning: status colors now match their meaning. */
+:root { --bg: #e5ecf5; --surface: #f3f7fc; --line: #d1ddeb; }
+.app-shell,
+body,
+.main-shell { background-color: #e5ecf5 !important; }
+.app-shell {
+  background-image:
+    radial-gradient(ellipse at 82% -14%, #afc9ed8c, transparent 42%),
+    radial-gradient(ellipse at 4% 62%, #cbd8e966, transparent 46%) !important;
+}
+.welcome-row {
+  background: linear-gradient(112deg, #263d70 0%, #31577d 57%, #277079 100%) !important;
+  border-color: #2a5276 !important;
+}
+.welcome-row::after { background: radial-gradient(circle, #9be8d13d, #9be8d100 70%); }
+.page-intro { background: linear-gradient(110deg, #e1ebf8 0%, #ebf2fa 62%, #e3f1ef 100%) !important; }
+
+.kpi-card:nth-child(1) { background: linear-gradient(145deg, #e4efff, #eef4fd) !important; }
+.kpi-card:nth-child(2) { background: linear-gradient(145deg, #fff0d9, #fcf5e9) !important; }
+.kpi-card:nth-child(3) { background: linear-gradient(145deg, #e8edff, #f1f3fc) !important; }
+.kpi-card:nth-child(4) { background: linear-gradient(145deg, #e2f4eb, #eef8f3) !important; }
+.kpi-card:nth-child(1)::before { background: linear-gradient(90deg, #4787e6, #8fb8f300 78%); }
+.kpi-card:nth-child(2)::before { background: linear-gradient(90deg, #dc9a37, #f0d19c00 78%); }
+.kpi-card:nth-child(3)::before { background: linear-gradient(90deg, #6d7fe0, #adbaf000 78%); }
+.kpi-card:nth-child(4)::before { background: linear-gradient(90deg, #35a482, #9cd9c500 78%); }
+.kpi-card:nth-child(2) .kpi-icon.violet { background: #ffdfad !important; color: #a66a0d !important; }
+.kpi-card:nth-child(3) .kpi-icon.amber { background: #dce5ff !important; color: #536bd0 !important; }
+.kpi-card:nth-child(4) .kpi-icon.green { background: #d2efe0 !important; color: #16835e !important; }
+
+.ticket-table th { background: #e0e9f4 !important; }
+.ticket-table td { border-color: #dfe7f0 !important; }
+.ticket-table tbody tr:hover { background: #e7f0fb !important; }
+.ticket-main { min-width: 0; }
+.ticket-main strong {
+  display: block;
+  max-width: clamp(180px, 42vw, 650px);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.table-card { background: linear-gradient(145deg, #f6f9fd, #eef3f9) !important; }
+.card-head h2 { color: #1d3858 !important; }
+.card-head p { color: #627994 !important; }
+.button-primary { box-shadow: 0 6px 15px #326fd02b !important; }
+.button-primary:hover { box-shadow: 0 9px 20px #326fd03b !important; }
+
+@media (max-width: 760px) {
+  .ticket-main strong { max-width: min(48vw, 390px); }
+}
