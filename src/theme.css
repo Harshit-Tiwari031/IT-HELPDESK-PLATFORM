@@ -1297,3 +1297,130 @@ body,
 @media (max-width: 760px) {
   .mobile-backdrop { background: #10233a88 !important; }
 }
+
+/* Add richer color to the light workspace without reducing readability. */
+:root {
+  --bg: #e8eef6;
+  --surface: #f4f7fb;
+  --surface-raised: #f8faff;
+  --surface-soft: #e8eff8;
+  --line: #d4dfec;
+  --text: #1d3049;
+  --muted: #5f738d;
+  --blue: #3b76d8;
+  --green: #238c74;
+}
+
+body,
+.app-shell,
+.main-shell { background: #e8eef6 !important; }
+.app-shell {
+  background-image:
+    radial-gradient(ellipse at 82% -12%, #bfd5f4aa, transparent 43%),
+    radial-gradient(ellipse at 4% 46%, #cfdae966, transparent 48%) !important;
+}
+
+.topbar {
+  background: #eef3f9f2 !important;
+  border-color: #d5e0ec !important;
+  box-shadow: 0 5px 18px #1a35520c !important;
+}
+
+.welcome-row {
+  border-color: #29466c !important;
+  background: linear-gradient(112deg, #203b5e 0%, #294c70 58%, #285c6c 100%) !important;
+  box-shadow: 0 14px 30px #19345324, inset 0 1px #ffffff1c !important;
+}
+.welcome-row::after { background: radial-gradient(circle, #81d5d044, #81d5d000 70%); }
+.welcome-row h1 { color: #f5f8ff !important; }
+.welcome-row .eyebrow { color: #a8d7e7 !important; }
+.welcome-row .subheading { color: #d3e0ef !important; }
+.welcome-row .button-outline {
+  background: #ffffff14 !important;
+  border-color: #ffffff48 !important;
+  color: #f4f8ff !important;
+}
+.welcome-row .button-outline:hover { background: #ffffff24 !important; }
+.welcome-row .button-primary { background: #6ba5f5 !important; box-shadow: 0 7px 16px #0d224633 !important; }
+
+.page-intro {
+  border-color: #d1deed !important;
+  background: linear-gradient(110deg, #e5eef9 0%, #edf3fa 70%, #e4f1f1 100%) !important;
+  box-shadow: 0 8px 22px #2546670c, inset 0 1px #ffffffb8 !important;
+}
+.page-intro .eyebrow { color: #4d718f !important; }
+.page-intro h1 { color: #1c3552 !important; }
+.page-intro p { color: #536b86 !important; }
+
+.card,
+.modal-card,
+.article-card,
+.top-popover,
+.search-results {
+  border-color: #d4dfeb !important;
+  background: #f6f8fc !important;
+  box-shadow: 0 8px 22px #1d38530e, inset 0 1px #ffffffcc !important;
+}
+.trend-card,
+.table-card,
+.tickets-card,
+.knowledge-card,
+.settings-card,
+.chat-card,
+.workflow-live-card,
+.workflow-history,
+.activity-card {
+  background: linear-gradient(145deg, #f7f9fd, #eff4fa) !important;
+}
+.priority-card { background: linear-gradient(145deg, #edf4fb, #f4f7fb) !important; }
+.card:hover { border-color: #bfcee0 !important; }
+
+.kpi-card:nth-child(1) { background: linear-gradient(145deg, #eaf2ff, #f2f6fd) !important; }
+.kpi-card:nth-child(2) { background: linear-gradient(145deg, #f0edff, #f7f5fc) !important; }
+.kpi-card:nth-child(3) { background: linear-gradient(145deg, #e7f5f0, #f2f8f5) !important; }
+.kpi-card:nth-child(4) { background: linear-gradient(145deg, #fff2df, #fcf7ed) !important; }
+.kpi-card::before { opacity: 1; }
+.kpi-card:nth-child(1)::before { background: linear-gradient(90deg, #5089e3, #8fb8f300 78%); }
+.kpi-card:nth-child(2)::before { background: linear-gradient(90deg, #896cd8, #b7a7ed00 78%); }
+.kpi-card:nth-child(3)::before { background: linear-gradient(90deg, #35a482, #9cd9c500 78%); }
+.kpi-card:nth-child(4)::before { background: linear-gradient(90deg, #d59a3d, #f0d19c00 78%); }
+
+.ticket-table th { background: #e8eff7 !important; color: #4e6580 !important; }
+.ticket-table td { color: #3e536d !important; }
+.ticket-table tbody tr:hover { background: #e9f1fb !important; }
+.search-box,
+.ticket-controls select,
+.kb-controls select,
+.setting-field input,
+.setting-field select,
+.form-field input,
+.form-field select,
+.form-field textarea,
+.auth-form input,
+.chat-input { background: #fafdff !important; }
+.button-primary { background: linear-gradient(135deg, #4788e8, #326fd0) !important; }
+.button-outline,
+.select-button { background: #f6f9fd !important; }
+
+.chat-card,
+.workflow-live-card { border-color: #cfdbe9 !important; }
+.chat-head { background: #eaf1f9 !important; }
+.message-bubble { background: #f9fbfe !important; border-color: #dce5ef !important; }
+.message-bubble.user { background: #dceaff !important; border-color: #c2d9fa !important; color: #204c88 !important; }
+.assist-card { background: linear-gradient(145deg, #e9f1fa, #edf6f4) !important; }
+.assist-icon { background: #dcecff !important; color: #3478d6 !important; }
+.article-card { background: linear-gradient(145deg, #f8faff, #edf3fa) !important; }
+.article-card:hover { background: #eaf2fc !important; }
+
+.workflow-issue,
+.workflow-steps,
+.workflow-next,
+.workflow-safety-note { background: #eaf0f7 !important; border-color: #d5e0ec !important; }
+.workflow-sources > span { background: #e5eef9 !important; color: #345c8d !important; }
+.feedback-card { background: #edf3fa !important; border-color: #d5e0ec !important; }
+.feedback-rating button { background: #f9fbfe !important; }
+.modal-backdrop { background: #14243a88 !important; }
+
+@media (max-width: 540px) {
+  .welcome-row { background: linear-gradient(130deg, #203b5e, #285c6c) !important; }
+}
