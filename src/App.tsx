@@ -30,6 +30,7 @@ function App() {
   const [ticketLoading, setTicketLoading] = useState(true);
   const [ticketError, setTicketError] = useState<string | null>(null);
   const [dashboard, setDashboard] = useState<DashboardData | null>(null);
+  const [recentTicketFilter, setRecentTicketFilter] = useState<'All' | 'Open' | 'Resolved'>('All');
   const [dashboardLoading, setDashboardLoading] = useState(false);
   const [dashboardError, setDashboardError] = useState<string | null>(null);
   const dashboardDays = 7;
@@ -450,8 +451,8 @@ function App() {
           {ticketLoading ? <LoadingState label="Loading open tickets..." /> : !ticketError ? <TicketTable tickets={tickets.filter((ticket) => ticket.status === 'Open')} onSelect={openTicket} empty="No new tickets are waiting for review." showOwner /> : null}
         </div>}
         {!isAdmin && <div className="card table-card">
-          <div className="card-head"><div><h2>Your recent tickets</h2><p>Your latest support requests</p></div><button className="text-link" onClick={() => makePage('Tickets')}>View all tickets <ChevronRight size={14} /></button></div>
-          {dashboardLoading ? <LoadingState label="Loading recent tickets..." /> : data ? <TicketTable tickets={data.recent_tickets} onSelect={openTicket} empty="No tickets have been created yet." /> : null}
+          <div className="card-head recent-ticket-head"><div><h2>Your recent tickets</h2><p>Your latest support requests</p></div><div className="recent-ticket-actions"><div className="recent-ticket-tabs" role="group" aria-label="Filter recent tickets">{(['All', 'Open', 'Resolved'] as const).map((filter) => <button type="button" key={filter} className={recentTicketFilter === filter ? 'active' : ''} aria-pressed={recentTicketFilter === filter} onClick={() => setRecentTicketFilter(filter)}>{filter}</button>)}</div><button className="text-link" onClick={() => makePage('Tickets')}>View all tickets <ChevronRight size={14} /></button></div></div>
+          {dashboardLoading ? <LoadingState label="Loading recent tickets..." /> : data ? <TicketTable tickets={recentTicketFilter === 'All' ? data.recent_tickets : data.recent_tickets.filter((ticket) => ticket.status === recentTicketFilter)} onSelect={openTicket} empty={recentTicketFilter === 'All' ? 'No tickets have been created yet.' : `No ${recentTicketFilter.toLowerCase()} tickets in your recent list.`} /> : null}
         </div>}
       </section>
     </>;

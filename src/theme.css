@@ -1729,3 +1729,73 @@ body,
 @media (max-width: 540px) {
   .notification-popover { right: -45px !important; }
 }
+
+/* Dashboard reference treatment: indigo wave hero and quick ticket filters. */
+.welcome-row {
+  background:
+    radial-gradient(ellipse at 83% 48%, #6447bd 0%, #6447bd00 33%),
+    radial-gradient(ellipse at 68% 115%, #2d55a5 0%, #2d55a500 48%),
+    linear-gradient(112deg, #101a39 0%, #171a4c 53%, #211958 100%) !important;
+  border-color: #3b3d79 !important;
+  box-shadow: inset 0 1px #ffffff16, 0 16px 36px #20215c24 !important;
+}
+.welcome-row::before {
+  position: absolute;
+  z-index: -1;
+  inset: -78% -4% -85% 37%;
+  content: '';
+  opacity: .38;
+  background:
+    repeating-radial-gradient(ellipse at 58% 48%, transparent 0 17px, #a6a9ff25 18px 19px, transparent 20px 31px),
+    radial-gradient(ellipse at 74% 48%, #5d66d633, transparent 57%);
+  transform: rotate(-8deg);
+  pointer-events: none;
+}
+.welcome-row::after {
+  width: 350px;
+  height: 220px;
+  top: auto;
+  right: 8%;
+  bottom: -142px;
+  background: radial-gradient(ellipse, #7885ff42 0%, #7885ff00 70%) !important;
+}
+.welcome-row .eyebrow { color: #b6c5ff !important; }
+.welcome-row .subheading { color: #d3d9f0 !important; }
+.welcome-row .button-primary { background: linear-gradient(135deg, #5794ff, #5966e8) !important; }
+
+.recent-ticket-head { align-items: center; }
+.recent-ticket-actions { display: flex; align-items: center; justify-content: flex-end; gap: 18px; }
+.recent-ticket-tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 3px;
+  border: 1px solid #d5dfec;
+  border-radius: 9px;
+  background: #e5ecf5;
+}
+.recent-ticket-tabs button {
+  min-height: 28px;
+  padding: 0 10px;
+  border-radius: 6px;
+  color: #596e88;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: color .15s ease, background .15s ease, box-shadow .15s ease;
+}
+.recent-ticket-tabs button:hover { color: #243f64; background: #f5f8fc; }
+.recent-ticket-tabs button.active {
+  color: #274d83;
+  background: #fff;
+  box-shadow: 0 1px 4px #29466a20;
+}
+.recent-ticket-tabs button:focus-visible { outline: 2px solid #4d82d2; outline-offset: 2px; }
+
+@media (max-width: 760px) {
+  .recent-ticket-head { align-items: flex-start !important; flex-direction: column; }
+  .recent-ticket-actions { width: 100%; justify-content: space-between; gap: 10px; }
+}
+@media (max-width: 420px) {
+  .recent-ticket-actions { align-items: flex-start; flex-direction: column-reverse; }
+}
