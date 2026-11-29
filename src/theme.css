@@ -1800,49 +1800,50 @@ body,
   .recent-ticket-actions { align-items: flex-start; flex-direction: column-reverse; }
 }
 
-/* Align the navigation rail with the new indigo dashboard palette. */
+/* Light indigo navigation surface to match the dashboard canvas and hero. */
 .sidebar {
   background:
-    radial-gradient(ellipse at 0% 0%, #35366c4d 0%, #35366c00 42%),
-    linear-gradient(180deg, #141a35 0%, #11172d 56%, #0e1628 100%) !important;
-  border-right: 1px solid #303858 !important;
-  color: #d5def0 !important;
-  box-shadow: 8px 0 28px #17234a12;
+    radial-gradient(ellipse at 0% 0%, #d8dcf7 0%, #d8dcf700 43%),
+    linear-gradient(180deg, #f4f6fc 0%, #edf1f9 58%, #e8eef8 100%) !important;
+  border-right: 1px solid #d3dcec !important;
+  color: #263958 !important;
+  box-shadow: 8px 0 26px #253b6310;
 }
 .brand-mark {
-  background: linear-gradient(145deg, #738dff, #5369e8) !important;
-  box-shadow: 0 5px 15px #566be044 !important;
+  background: linear-gradient(145deg, #667ff1, #4f5fd1) !important;
+  box-shadow: 0 5px 14px #5267d53a !important;
 }
-.brand-copy small,
-.nav-section { color: #8b98b8 !important; }
-.mobile-close { color: #bbc7e0 !important; }
+.sidebar .brand-copy strong { color: #1d2d4b !important; }
+.sidebar .brand-copy small,
+.sidebar .nav-section { color: #71809e !important; }
+.mobile-close { color: #536687 !important; }
 .workspace-switch,
 .sidebar-help {
-  background: linear-gradient(145deg, #1d2747, #192440) !important;
-  border-color: #354263 !important;
-  box-shadow: inset 0 1px #ffffff08;
+  background: linear-gradient(145deg, #ffffffd9, #e9effa) !important;
+  border-color: #d3dced !important;
+  box-shadow: inset 0 1px #ffffff;
 }
-.workspace-icon { background: #303c68 !important; color: #c5d1ff !important; }
+.workspace-icon { background: #e2e9ff !important; color: #5368c5 !important; }
 .workspace-switch strong,
-.help-top { color: #e3e9f7 !important; }
+.help-top { color: #2b3e60 !important; }
 .workspace-switch span,
 .sidebar-help p,
-.user-copy small { color: #a5b1ca !important; }
+.user-copy small { color: #6f7f99 !important; }
 .workspace-switch > svg,
-.nav-link svg { color: #9ba9c9 !important; }
-.nav-link { color: #c0cbe0 !important; }
-.nav-link:hover { background: #222d50 !important; color: #fff !important; }
-.nav-link:hover svg { color: #c3d0ff !important; }
-.nav-link.active {
-  background: linear-gradient(100deg, #354b83 0%, #2a3a70 100%) !important;
-  box-shadow: inset 3px 0 #91a4ff, inset 0 0 0 1px #7889d055, 0 6px 15px #080d203d !important;
+.sidebar .nav-link svg { color: #7183a6 !important; }
+.sidebar .nav-link { color: #435572 !important; }
+.sidebar .nav-link:hover { background: #e2e9f7 !important; color: #24385b !important; }
+.sidebar .nav-link:hover svg { color: #536bd0 !important; }
+.sidebar .nav-link.active {
+  background: linear-gradient(100deg, #344b91 0%, #273b7d 100%) !important;
+  box-shadow: inset 3px 0 #aebcff, 0 5px 13px #283c7a26 !important;
   color: #fff !important;
 }
-.nav-link.active svg { color: #b9c6ff !important; }
-.nav-count { background: #35456f !important; color: #e1e8ff !important; }
+.sidebar .nav-link.active svg { color: #d3dcff !important; }
+.sidebar .nav-count { background: #e0e7fb !important; color: #4258a7 !important; }
 .sidebar-help .help-top svg,
-.sidebar-help button { color: #aebcff !important; }
-.sidebar-help button:hover { color: #e2e7ff !important; }
-.sidebar-user { border-color: #34405e !important; color: #e1e8f5 !important; }
-.sidebar-user > svg { color: #9ca9c5 !important; }
+.sidebar-help button { color: #5368c5 !important; }
+.sidebar-help button:hover { color: #334aa9 !important; }
+.sidebar-user { border-color: #d2dced !important; color: #2e405f !important; }
+.sidebar-user > svg { color: #7787a3 !important; }
 .sidebar .profile-avatar { background: #dce7ff !important; color: #3f57a6 !important; }
